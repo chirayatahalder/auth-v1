@@ -1,21 +1,26 @@
 import express from "express";
+import jwt from "jsonwebtoken";
 
 const app = express();
 
-function authMiddlware(req, res, next) {
-  const isLogin = req.query.isLogin;
+const SECRET_KEY = "npm install jsonwebtoken";
 
-  if (isLogin) {
-    console.log("user Logged In");
-    next();
-  } else {
-    console.log("User Not Logged in");
-    res.send("Unauthorized");
-  }
-}
+app.get("/", (req, res) => {
+  const token = jwt.sign(
+    {
+      id: 1,
+      email: "admin@gmail.com",
+      password: "admin",
+    },
+    SECRET_KEY,
+    {
+      expiresIn: "15m",
+    },
+  );
 
-app.get("/dashboard", authMiddlware, (req, res) => {
-  res.send("Welcome to dashboard");
+  res.json({
+    token,
+  });
 });
 
 app.listen(3000, () => {
