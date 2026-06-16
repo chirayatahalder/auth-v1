@@ -1,13 +1,7 @@
-import { useNavigate } from "react-router";
+import useAuth from "../hooks/useAuth";
 
-export default function Login({ setIsLogin }) {
-  const navigate = useNavigate();
+export default function Login() {
+  const { login } = useAuth();
 
-  function handleLogIn() {
-    setIsLogin(true);
-    localStorage.setItem("isLogin", "true");
-    navigate("/dashboard");
-  }
-
-  return <button onClick={handleLogIn}>Login</button>;
+  return <button onClick={login}>Login</button>;
 }
